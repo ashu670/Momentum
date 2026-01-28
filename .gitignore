@@ -1,0 +1,73 @@
+# =========================
+# Unity .gitignore
+# =========================
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Visual Studio / Rider / VSCode
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Unity cache
+*.tmp
+*.bak
+*.swp
+*.pid
+*.cache
+*.log
+
+# Addressables / StreamingAssets cache (optional)
+# Uncomment if you don’t want these in git
+# Assets/AddressableAssetsData/*/*.bin*
+# Assets/AddressableAssetsData/*/*.json
+
+# Crash reports
+sysinfo.txt
+
+# Unity Collaborate
+.collab/
+.collabignore
+
+# Android / Gradle
+.gradle/
+.local.properties
+
+# IL2CPP / Burst
+Il2CppOutputProject/
+**/BurstDebugInformation_DoNotShip/
+
+# WebGL builds
+*.unityweb
+
+# =================================
+# Keep important Unity folders tracked
+# =================================
+!/[Aa]ssets/
+!/[Pp]ackages/
+!/[Pp]rojectSettings/
