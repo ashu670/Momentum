@@ -17,16 +17,6 @@ public class Chunk : MonoBehaviour
         EndPoint = transform.position.x + transform.localScale.x / 2;
     }
 
-    private void Start()
-    {
-        LoadObstacles();
-    }
-
-    void LoadObstacles()
-    {
-        //Pending
-    }
-
     IEnumerator RemoveRoutine()
     {
         WaitForSeconds wait = new(3);

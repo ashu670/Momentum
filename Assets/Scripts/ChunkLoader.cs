@@ -1,17 +1,26 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class ChunkLoader : MonoBehaviour
 {
     public float JumpGap = 4f;
     public int AheadCount = 3;
+    public float reactionTime = 1f;
+    public float safeGap = 5f;
+    public float obsZone = 40;
 
     public GameObject[] ChunkPrefab;
+    public GameObject[] ObstaclePrefab;
     public Transform Player;
+    public Transform ObstacleP;
 
     int Ac;
+    float distance;
+    int ObsChance = 10;
 
     List<Chunk> chunks = new();
+    List<Transform> obstacles = new();
 
     private void Start()
     {
@@ -24,7 +33,16 @@ public class ChunkLoader : MonoBehaviour
             }
         }
 
+        foreach(Transform t in ObstacleP)
+        {
+            if(t != null)
+            {
+                obstacles.Add(t);
+            }
+        }
+
         chunks.Sort((a, b) => a.StartPoint.CompareTo(b.StartPoint));
+        obstacles.Sort((a, b) => a.position.x.CompareTo(b.position.x));
 
         Ac = GetAheadCount();
     }
@@ -70,7 +88,7 @@ public class ChunkLoader : MonoBehaviour
     void Loading()
     {
         GameObject prefab = ChunkPrefab[Random.Range(0, ChunkPrefab.Length)];
-
+        int chance = 1;//Random.Range(1, ObsChance);
         Chunk last = chunks[^1];
 
         float newST = last.EndPoint + JumpGap;
@@ -87,8 +105,28 @@ public class ChunkLoader : MonoBehaviour
             return;
         }
 
+        if(chance == 1)
+        {
+            ObstacleLoading(g.transform);
+        }
+
         c.RefreshPoints();
         chunks.Add(c);
+    }
+
+    void ObstacleLoading(Transform t)
+    {
+        GameObject Prefab = ObstaclePrefab[Random.Range(0, ObstaclePrefab.Length)];
+
+        float u = t.localScale.x * obsZone / 100;       // marking area according to obszone
+        float v = t.position.x - u / 2;                 // setting starting point from the zone
+        float x = Random.Range(v, v + u);               // setting spawning point x
+        float y = t.position.y + t.localScale.y / 2 + Prefab.transform.localScale.y / 2;
+
+        Vector2 Pos = new(x, y);
+        GameObject obs = Instantiate(Prefab, Pos, Quaternion.identity, ObstacleP);
+
+        obstacles.Add(obs.transform);
     }
 
     void Despawn()
@@ -106,5 +144,17 @@ public class ChunkLoader : MonoBehaviour
         }
 
         chunks.RemoveAt(0);
+        StartCoroutine(obsDespawnRoutine());
+    }
+
+    IEnumerator obsDespawnRoutine()
+    {
+        WaitForSeconds wait = new(3);
+        Transform t = obstacles[0];
+        obstacles.RemoveAt(0);
+
+        yield return wait;
+
+        Destroy(t.gameObject);
     }
 }
